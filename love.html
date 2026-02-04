@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Preeti ❤️ My Valentine</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff4e8a, #ff9acb);
+        overflow: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 80px;
+        font-size: 42px;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .buttons {
+        margin-top: 60px;
+        position: relative;
+        height: 200px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 20px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        position: absolute;
+        transition: 0.3s ease;
+    }
+
+    #yesBtn {
+        background: #ffffff;
+        color: #ff2e74;
+        left: 40%;
+        top: 60px;
+    }
+
+    #noBtn {
+        background: #ff2e74;
+        color: white;
+        left: 55%;
+        top: 60px;
+    }
+
+    .message {
+        margin-top: 30px;
+        font-size: 22px;
+        height: 30px;
+    }
+
+    .heart {
+        position: absolute;
+        color: #fff;
+        font-size: 20px;
+        animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    .balloon {
+        position: absolute;
+        bottom: -100px;
+        width: 40px;
+        height: 50px;
+        border-radius: 50%;
+        animation: balloonFloat 10s linear infinite;
+    }
+
+    @keyframes balloonFloat {
+        from { transform: translateY(0); }
+        to { transform: translateY(-110vh); }
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Preeti, will you be my Valentine? 💖</h1>
+
+<div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<div class="message" id="msg"></div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const msg = document.getElementById("msg");
+
+const texts = [
+    "Preeti, are you sure? 🥺",
+    "Really Preeti?? Think again!",
+    "You can’t do this to me 😭",
+    "My heart will break 💔",
+    "Please reconsider Preeti 😢",
+    "I’ll bring chocolates 🍫",
+    "I’ll bring flowers 🌹",
+    "Say yes Preeti please 😭"
+];
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    msg.innerText = texts[Math.floor(Math.random() * texts.length)];
+}
+
+function sayYes() {
+    document.body.innerHTML = "<h1 style='margin-top:150px'>YAY Preeti ❤️ You made me the happiest person alive 💖💖</h1>";
+    for (let i = 0; i < 50; i++) createHearts();
+}
+
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+function createBalloons() {
+    for (let i = 0; i < 15; i++) {
+        const b = document.createElement("div");
+        b.classList.add("balloon");
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.background = ["#ff4e8a","#ff2e74","#ff77a8","#ff9acb"][Math.floor(Math.random()*4)];
+        b.style.animationDuration = (Math.random() * 5 + 5) + "s";
+        document.body.appendChild(b);
+    }
+}
+
+createBalloons();
+</script>
+
+</body>
+</html>
